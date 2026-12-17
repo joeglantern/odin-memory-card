@@ -4,7 +4,8 @@ import { defineConfig } from 'vite'
 // The built page may only talk to the Pokémon API and load its pictures.
 // It is added only to the build, because the dev server needs inline scripts.
 const CSP =
-  "default-src 'self'; connect-src https://pokeapi.co; img-src https://raw.githubusercontent.com; " +
+  "default-src 'self'; connect-src https://pokeapi.co https://cloudflareinsights.com; " +
+  "img-src https://raw.githubusercontent.com; script-src 'self' https://static.cloudflareinsights.com; " +
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; " +
   "form-action 'none'; base-uri 'none'"
 
