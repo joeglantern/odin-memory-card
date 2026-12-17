@@ -1,0 +1,325 @@
+:root {
+  --ink: #161616;
+  --ink-2: #3a3a3a;
+  --ink-3: #555555;
+  --line: #c9c9c4;
+  --pocket: #d6d6d1;
+  --wash: #f4f4f2;
+  --ring: #1d6b4f;
+  --bad: #b42318;
+  --page: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 17px/1.45 Archivo, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.game {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px 56px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.score {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+}
+
+.score div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.score dt {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.score dd {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--wash);
+}
+
+.note p {
+  margin: 0;
+}
+
+.note.bad b {
+  color: var(--bad);
+}
+
+button.primary {
+  font: 500 16px/1 Archivo, system-ui, sans-serif;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.binder {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  margin-top: 24px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+}
+
+.spine {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  padding: 24px 0;
+  border-right: 1.5px solid var(--line);
+}
+
+.hole {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--ring);
+  border-radius: 50%;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 18px;
+  list-style: none;
+}
+
+.pocket {
+  padding: 6px;
+  border: 1.5px solid var(--pocket);
+  border-radius: 10px;
+  background: #f7f7f5;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.card[aria-disabled] {
+  cursor: default;
+}
+
+.art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  background: #f1f1ee;
+}
+
+.art img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+}
+
+.no-art {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.strip b {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.strip span {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.twice .card {
+  border: 3px solid var(--bad);
+}
+
+.twice .strip {
+  border-top-color: var(--bad);
+}
+
+.empty {
+  display: block;
+  aspect-ratio: 1 / 1.22;
+  border: 1.5px dashed #a3a39d;
+  border-radius: 7px;
+}
+
+.status {
+  margin: 16px 0 0;
+  color: var(--ink-2);
+}
+
+/* A new page slides into the pocket. */
+.page .card {
+  animation: slide-in 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(6px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:not([aria-disabled]):hover {
+    transform: translateY(-3px);
+  }
+}
+
+.card:not([aria-disabled]):active,
+button.primary:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 560px) {
+  .game {
+    padding: 20px 12px 40px;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  .lede {
+    font-size: 16px;
+  }
+  .score dd {
+    font-size: 26px;
+  }
+  .binder {
+    grid-template-columns: 24px 1fr;
+  }
+  .hole {
+    width: 10px;
+    height: 10px;
+    border-width: 2px;
+  }
+  .page {
+    gap: 6px;
+    padding: 8px;
+  }
+  .pocket {
+    padding: 3px;
+  }
+  .strip {
+    flex-direction: column;
+    gap: 0;
+    padding: 5px 6px;
+  }
+  .strip b {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .strip span {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page .card {
+    animation: none;
+  }
+  .card,
+  button.primary {
+    transition: none;
+  }
+  .card:not([aria-disabled]):hover,
+  .card:not([aria-disabled]):active,
+  button.primary:active {
+    transform: none;
+  }
+}
