@@ -11,7 +11,7 @@ export default function Card({ card, twice, over, onPick, buttonRef }) {
         ref={buttonRef}
         aria-disabled={over || undefined}
         aria-label={`${card.name} ${number}`}
-        onClick={() => !over && onPick(card.id)}
+        onClick={(e) => !over && onPick(card.id, e.detail === 0)}
       >
         <span className="art">
           {broken ? (

@@ -56,7 +56,8 @@ export default function App({ fetchImpl, storage = globalThis.localStorage, rand
     setDealNo((n) => n + 1);
   }
 
-  function handlePick(id, slot) {
+  // A keyboard pick keeps focus on the same pocket; a click leaves no ring behind.
+  function handlePick(id, slot, byKeyboard) {
     const next = pick(round, id, deal.cards.length);
     setRound(next);
     const score = next.picked.length;
@@ -67,7 +68,7 @@ export default function App({ fetchImpl, storage = globalThis.localStorage, rand
     }
     if (next.result === 'playing') {
       setDeal((d) => ({ ...d, cards: shuffle(d.cards, random) }));
-      focusSlot.current = slot;
+      if (byKeyboard) focusSlot.current = slot;
     }
   }
 
@@ -141,7 +142,7 @@ export default function App({ fetchImpl, storage = globalThis.localStorage, rand
                 card={card}
                 twice={card.id === round.twice}
                 over={over}
-                onPick={(id) => handlePick(id, slot)}
+                onPick={(id, byKeyboard) => handlePick(id, slot, byKeyboard)}
                 buttonRef={(el) => {
                   buttons.current[slot] = el;
                 }}

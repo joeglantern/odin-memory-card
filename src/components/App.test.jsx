@@ -100,6 +100,14 @@ describe('Memory Card', () => {
     expect(scoreOf('Best')).toBe('9');
   });
 
+  it('leaves focus alone after a mouse pick', async () => {
+    const { user } = await setup();
+    await waitFor(() => expect(cards()).toHaveLength(9));
+    const name = cards()[0].getAttribute('aria-label');
+    await user.click(cards()[0]);
+    expect(document.activeElement.getAttribute('aria-label')).toBe(name);
+  });
+
   it('does not let a lower round lower the best', async () => {
     const { user } = await setup({ storage: memory({ 'memory-card-best': '7' }) });
     await waitFor(() => expect(cards()).toHaveLength(9));
