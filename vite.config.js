@@ -16,6 +16,8 @@ const securityPolicy = {
 }
 
 export default defineConfig({
+  // Served from GitHub Pages under the repo's name.
+  base: '/odin-memory-card/',
   plugins: [react(), securityPolicy],
   test: {
     environment: 'jsdom',
